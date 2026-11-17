@@ -1,8 +1,9 @@
+import hardhatMochaPlugin from "@nomicfoundation/hardhat-mocha";
 import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
 import { configVariable, defineConfig } from "hardhat/config";
 
 export default defineConfig({
-  plugins: [hardhatToolboxViemPlugin],
+  plugins: [hardhatMochaPlugin, hardhatToolboxViemPlugin],
   solidity: {
     profiles: {
       default: {
