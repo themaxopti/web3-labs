@@ -1,9 +1,20 @@
+import { existsSync } from "node:fs";
+import { loadEnvFile } from "node:process";
 import hardhatMochaPlugin from "@nomicfoundation/hardhat-mocha";
+import hardhatEthersPlugin from "@nomicfoundation/hardhat-ethers";
 import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
 import { configVariable, defineConfig } from "hardhat/config";
 
+if (existsSync(".env")) {
+  loadEnvFile();
+}
+
 export default defineConfig({
-  plugins: [hardhatMochaPlugin, hardhatToolboxViemPlugin],
+  plugins: [
+    hardhatMochaPlugin,
+    hardhatEthersPlugin,
+    hardhatToolboxViemPlugin,
+  ],
   solidity: {
     profiles: {
       default: {
